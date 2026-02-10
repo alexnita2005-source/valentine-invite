@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise! ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffdeeb;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+            overflow: hidden;
+        }
+
+        /* The Minion and Heart Container */
+        .minion-container {
+            position: relative;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .minion-img {
+            width: 200px;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+        }
+
+        .big-heart {
+            font-size: 80px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -20%);
+            animation: beat 1.2s infinite;
+            filter: drop-shadow(0 5px 15px rgba(255, 0, 0, 0.4));
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: translate(-50%, -20%) scale(1); }
+            50% { transform: translate(-50%, -20%) scale(1.1); }
+        }
+
+        /* The Message Box that pops out */
+        #container {
+            background: white;
+            padding: 2rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 320px;
+            z-index: 100;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        #container.active {
+            transform: translate(-50%, -50%) scale(1);
+            pointer-events: all;
+            opacity: 1;
+        }
+
+        .date-badge { 
+            background: #ff4d6d;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        h1 { color: #ff4d6d; font-size: 1.5rem; margin: 10px 0; }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            height: 50px;
+        }
+
+        button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #yesBtn { background: #4cc9f0; color: white; box-shadow: 0 4px 10px rgba(76, 201, 240, 0.3); }
+        #noBtn { background: #adb5bd; color: white; }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="minion-container" id="minionWrapper" onclick="openHeart()">
+        <img src="https://www.pngmart.com/files/12/Minion-Holding-Heart-PNG-Clipart.png" alt="Minion" class="minion-img">
+        <div class="big-heart" id="tapText">❤️</div>
+        <p style="color: #ff4d6d; font-weight: bold; margin-top: 10px;">Tap the heart!</p>
+    </div>
+
+    <div id="container">
+        <div id="ask">
+            <div class="date-badge">Friday, Feb 20th</div>
+            <h1>Will you be my Valentine?</h1>
+            <p>Bello! A Friday date with you is worth the wait! 🍌</p>
+            <div class="buttons">
+                <button id="yesBtn">Yes!</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="celebration" class="hidden">
+            <h1>YAY! BANANA! ❤️</h1>
+            <p>It's a date on Friday, Feb 20th!</p>
+            <div style="font-size: 40px;">🎈🥳</div>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        const minionWrapper = document.getElementById('minionWrapper');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const askSection = document.getElementById('ask');
+        const celebrationSection = document.getElementById('celebration');
+
+        function openHeart() {
+            container.classList.add('active');
+            minionWrapper.style.opacity = '0.3';
+            minionWrapper.style.pointerEvents = 'none';
+        }
+
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        yesBtn.addEventListener('click', () => {
+            askSection.classList.add('hidden');
+            celebrationSection.classList.remove('hidden');
+            
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ffef00', '#ff4d6d', '#ffffff']
+            });
+        });
+    </script>
+</body>
+</html>
